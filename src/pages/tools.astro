@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../site.config';
+
+const allTools = [
+  { cat: '带宽测速', name: 'Speedtest by Ookla', url: 'https://www.speedtest.net', desc: '支持单线程/多线程测速，核验晚高峰真实带宽。' },
+  { cat: '流媒体测速', name: 'Fast.com', url: 'https://fast.com', desc: 'Netflix 官方测速，直观反映 4K 视频起播速度。' },
+  { cat: '丢包检测', name: 'Cloudflare Speed Test', url: 'https://speed.cloudflare.com', desc: '查看延迟、抖动与丢包率，排查网页卡顿。' },
+  { cat: '开源测速', name: 'LibreSpeed', url: 'https://librespeed.org', desc: '无广告开源测速，轻量快速。' },
+  { cat: 'DNS 泄漏', name: 'BrowserLeaks DNS', url: 'https://browserleaks.com/dns', desc: '检查本地 DNS 是否泄漏，验证规则分流是否生效。' },
+  { cat: 'DNS 泄漏', name: 'DNSLeakTest', url: 'https://www.dnsleaktest.com', desc: '标准/扩展双模式检测 DNS 解析出口。' },
+  { cat: '隐私全检', name: 'IPLeak.net', url: 'https://ipleak.net', desc: '同时检测 IPv4/IPv6、WebRTC 与 DNS 泄漏。' },
+  { cat: 'IP 纯净度', name: 'Ping0.cc', url: 'https://ping0.cc', desc: '查看落地 IP 类型与风控评分，适合 ChatGPT 用户。' },
+  { cat: 'IP 查询', name: 'IPinfo.io / IP.SB', url: 'https://ipinfo.io', desc: '快速核对当前节点出口国家与运营商 ASN。' },
+];
+---
+
+<BaseLayout
+  title={`工具：主流测速、DNS泄漏检测与单GB成本速查 - ${SITE_CONFIG.name}`}
+  description="机场LOL研究所汇总市面上主流测速（Speedtest、Fast.com、Cloudflare）与DNS泄漏检测工具（BrowserLeaks、DNSLeakTest、IPLeak、Ping0）。"
+>
+  <div style="background:#F9FAFB;min-height:100vh;padding:4.5rem 1.25rem 4rem;">
+    <main style="max-width:1040px;margin:0 auto;">
+      <nav aria-label="面包屑导航" style="font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem;">
+        <a href="/" style="color:var(--muted);">首页</a> › <span>工具</span>
+      </nav>
+
+      <header style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.75rem;margin-bottom:1.5rem;">
+        <h1 style="font-size:1.85rem;font-weight:800;margin:0 0 0.6rem;">2027 测速、DNS 检测与实用工具箱</h1>
+        <p style="color:var(--muted);margin:0;line-height:1.7;">
+          收集市面上最常用的带宽测速与 DNS 泄漏检测站点，挂上节点后点开即可一键自测。
+        </p>
+      </header>
+
+      <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;">
+        {allTools.map((t) => (
+          <a href={t.url} target="_blank" rel="noopener noreferrer" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.25rem;display:block;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
+              <strong style="font-size:1.05rem;color:var(--text);">{t.name}</strong>
+              <span style="font-size:0.75rem;padding:0.15rem 0.5rem;border-radius:999px;background:#ECFDF5;color:#047857;font-weight:600;">{t.cat}</span>
+            </div>
+            <p style="font-size:0.87rem;color:var(--muted);line-height:1.65;margin:0;">{t.desc}</p>
+          </a>
+        ))}
+      </section>
+    </main>
+  </div>
+</BaseLayout>

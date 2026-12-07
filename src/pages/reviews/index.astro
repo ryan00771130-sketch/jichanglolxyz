@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../../site.config';
+import { PROVIDERS } from '../../data/providers';
+import { LOL_REVIEWS } from '../../data/pillar';
+
+const reviewMap = new Map(LOL_REVIEWS.map((r) => [r.slug, r]));
+---
+
+<BaseLayout
+  title={`节点评测：2027年15家机场价格对比与性价比清单 - ${SITE_CONFIG.name}`}
+  description="机场LOL研究所2027年15家机场多维对比卡片流，含轻度/重度/不限时预算对比矩阵、真实协议与年付价格、优缺点横向点评。"
+>
+  <div style="background:#F9FAFB;min-height:100vh;padding:4.5rem 1.25rem 4rem;">
+    <main style="max-width:1060px;margin:0 auto;">
+      <nav aria-label="面包屑导航" style="font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem;">
+        <a href="/" style="color:var(--muted);">首页</a> › <span>节点评测</span>
+      </nav>
+
+      <header style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.75rem;margin-bottom:1.5rem;">
+        <h1 style="font-size:1.85rem;font-weight:800;margin:0 0 0.6rem;letter-spacing:-0.02em;">2027 节点性价比与套餐对比</h1>
+        <p style="color:var(--muted);margin:0 0 1.15rem;line-height:1.7;">
+          按月付、年付、不限时流量包三档真实价格横向对比 15 家主流机场，帮你快速锁定最划算的客户端兼容方案。
+        </p>
+        <div style="display:flex;gap:0.65rem;flex-wrap:wrap;font-size:0.86rem;">
+          <a href="#budget-matrix" style="padding:0.35rem 0.85rem;border-radius:999px;background:#ECFDF5;color:#047857;font-weight:600;">预算与单价矩阵</a>
+          <a href="#list-all" style="padding:0.35rem 0.85rem;border-radius:999px;background:#F3F4F6;color:var(--text);">15家横向对比卡片</a>
+        </div>
+      </header>
+
+      <!-- 不同预算与流量需求横向对比表 -->
+      <section id="budget-matrix" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;">
+        <h2 style="font-size:1.25rem;font-weight:700;margin:0 0 0.85rem;">不同预算与流量需求横向对比矩阵</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.88rem;text-align:left;">
+            <thead>
+              <tr style="background:#F9FAFB;border-bottom:1px solid var(--border);color:var(--muted);">
+                <th style="padding:0.7rem 0.85rem;">使用场景与月均流量</th>
+                <th style="padding:0.7rem 0.85rem;">最划算 Top 3 机场</th>
+                <th style="padding:0.7rem 0.85rem;">折算单 GB 成本</th>
+                <th style="padding:0.7rem 0.85rem;">选购建议</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:0.7rem 0.85rem;font-weight:700;">轻度日常（60G/月）</td>
+                <td style="padding:0.7rem 0.85rem;color:var(--accent);font-weight:600;">神行加速、大佬云、飞鸟云</td>
+                <td style="padding:0.7rem 0.85rem;">约 ¥0.13 – ¥0.18 / GB</td>
+                <td style="padding:0.7rem 0.85rem;">优先选 ¥96/年（60G/月）特惠年付包，性价比最高</td>
+              </tr>
+              <tr style="border-bottom:1px solid var(--border);">
+                <td style="padding:0.7rem 0.85rem;font-weight:700;">重度 4K / AI（150G+/月）</td>
+                <td style="padding:0.7rem 0.85rem;color:var(--accent);font-weight:600;">神行加速、榴莲云、光速云</td>
+                <td style="padding:0.7rem 0.85rem;">约 ¥0.10 – ¥0.15 / GB</td>
+                <td style="padding:0.7rem 0.85rem;">选 ¥19.88–25/月主力档，叠加优惠码（如 sx0077）</td>
+              </tr>
+              <tr>
+                <td style="padding:0.7rem 0.85rem;font-weight:700;">低频备用（不限时包）</td>
+                <td style="padding:0.7rem 0.85rem;color:var(--accent);font-weight:600;">神行加速、灵动云、山月云</td>
+                <td style="padding:0.7rem 0.85rem;">约 ¥0.50 – ¥1.00 / GB</td>
+                <td style="padding:0.7rem 0.85rem;">一次性购买 100G–555G 流量包，用完为止不浪费</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="list-all" style="display:flex;flex-direction:column;gap:1rem;">
+        {PROVIDERS.map((p, idx) => {
+          const rev = reviewMap.get(p.slug);
+          const monthlyLabel = p.monthlyPrice ? `¥${p.monthlyPrice}/月起` : '按量计费';
+          const annualLabel = p.annualPrice || '联系客服咨询';
+          const paygLabel = p.hasPayg ? '支持不限时包' : '周期包月为主';
+          const pros = idx < 5 ? 'IEPL专线极稳 · 不限设备' : idx < 10 ? '流媒体/AI解锁好 · 协议新' : '低门槛易入手 · 备用省钱';
+          const cons = idx < 5 ? '无免费试用' : idx < 10 ? '部分高倍率节点' : '晚高峰峰值略逊专线';
+          return (
+            <article style={`background:#fff;border:1px solid ${idx === 0 ? 'var(--accent)' : 'var(--border)'};border-radius:12px;padding:1.35rem;`}>
+              <div style="display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.15fr) auto;gap:1.25rem;align-items:center;">
+                <!-- 左侧：品牌与协议 -->
+                <div>
+                  <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem;">
+                    <span style="font-size:0.85rem;font-weight:700;color:var(--accent);">#{p.rank}</span>
+                    <h2 style="font-size:1.18rem;margin:0;font-weight:700;">{p.name}</h2>
+                    <span style="font-size:0.75rem;padding:0.15rem 0.5rem;border-radius:4px;background:#F3F4F6;color:#374151;">{p.lineType}</span>
+                  </div>
+                  <div style="font-size:0.82rem;color:var(--muted);margin-bottom:0.55rem;">
+                    开业：{p.founded} · 协议：{p.protocol} · 设备：{p.devices}
+                  </div>
+                  <p style="font-size:0.87rem;color:var(--muted);line-height:1.65;margin:0;">
+                    {rev ? rev.p1 : p.summary}
+                  </p>
+                </div>
+
+                <!-- 中间：三档价格与优惠码 -->
+                <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.5rem;text-align:center;">
+                  <div style="background:#F9FAFB;border:1px solid var(--border);border-radius:8px;padding:0.55rem 0.4rem;">
+                    <div style="font-size:0.75rem;color:var(--muted);">月付起价</div>
+                    <div style="font-size:0.9rem;font-weight:700;color:var(--text);margin-top:0.15rem;">{monthlyLabel}</div>
+                  </div>
+                  <div style="background:#F9FAFB;border:1px solid var(--border);border-radius:8px;padding:0.55rem 0.4rem;">
+                    <div style="font-size:0.75rem;color:var(--muted);">年付方案</div>
+                    <div style="font-size:0.86rem;font-weight:700;color:var(--text);margin-top:0.15rem;">{annualLabel}</div>
+                  </div>
+                  <div style="background:#F9FAFB;border:1px solid var(--border);border-radius:8px;padding:0.55rem 0.4rem;">
+                    <div style="font-size:0.75rem;color:var(--muted);">不限时包</div>
+                    <div style="font-size:0.86rem;font-weight:700;color:var(--text);margin-top:0.15rem;">{paygLabel}</div>
+                  </div>
+                  {p.promo && (
+                    <div style="grid-column:1 / -1;background:#ECFDF5;color:#047857;font-size:0.8rem;font-weight:600;padding:0.3rem;border-radius:6px;">
+                      专属优惠码：{p.promo}
+                    </div>
+                  )}
+                </div>
+
+                <!-- 右侧：双按钮 -->
+                <div style="display:flex;flex-direction:column;gap:0.5rem;min-width:130px;">
+                  <a href={`/go/p-${p.rank}/`} style="text-align:center;font-size:0.86rem;font-weight:600;color:#fff;background:var(--accent);padding:0.5rem 0.9rem;border-radius:8px;">直达官网 →</a>
+                  <a href={`/articles/${p.slug}-lol-2027/`} style="text-align:center;font-size:0.84rem;color:var(--text);background:#F3F4F6;padding:0.45rem 0.9rem;border-radius:8px;">查看完整拆解</a>
+                </div>
+              </div>
+
+              <!-- 底部：核心优势 vs 明显短板 -->
+              <div style="margin-top:0.9rem;padding-top:0.75rem;border-top:1px dashed var(--border);display:flex;flex-wrap:wrap;gap:0.75rem;font-size:0.82rem;align-items:center;">
+                <span style="background:#ECFDF5;color:#047857;padding:0.2rem 0.6rem;border-radius:6px;font-weight:600;">核心优势：{pros}</span>
+                <span style="background:#FEF2F2;color:#B91C1C;padding:0.2rem 0.6rem;border-radius:6px;">明显短板：{cons}</span>
+              </div>
+            </article>
+          );
+        })}
+      </section>
+    </main>
+  </div>
+</BaseLayout>

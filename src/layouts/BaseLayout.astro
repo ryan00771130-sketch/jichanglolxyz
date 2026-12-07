@@ -1,0 +1,154 @@
+---
+import { SITE_CONFIG } from '../site.config';
+
+interface Props {
+  title: string;
+  description: string;
+  keywords?: string[];
+  pubDate?: Date;
+  updatedDate?: Date;
+  isArticle?: boolean;
+}
+
+const {
+  title,
+  description,
+  keywords = ['2027机场推荐', '科学上网', '性价比机场', '机场LOL研究所'],
+  pubDate,
+  updatedDate,
+  isArticle = false,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, SITE_CONFIG.domain).toString();
+const schema = isArticle && pubDate ? {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  url: canonicalURL,
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate || pubDate).toISOString(),
+  author: { '@type': 'Person', name: SITE_CONFIG.author.name },
+} : null;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords.join(', ')} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <style is:global>
+      :root {
+        --bg: #F9FAFB;
+        --surface: #FFFFFF;
+        --text: #111827;
+        --muted: #6B7280;
+        --accent: #047857;
+        --border: #E5E7EB;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+      }
+      a { color: var(--text); text-decoration: none; transition: color 0.15s; }
+      a:hover { color: var(--accent); }
+      .lol-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+      }
+      .lol-header-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0.9rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .lol-brand {
+        font-weight: 800;
+        font-size: 1.15rem;
+        color: var(--text);
+      }
+      .lol-nav {
+        display: flex;
+        gap: 1.25rem;
+        font-size: 0.92rem;
+        font-weight: 500;
+      }
+      .lol-nav a { color: var(--muted); }
+      .lol-nav a:hover { color: var(--accent); }
+      main {
+        max-width: 1120px;
+        margin: 2.25rem auto 4rem;
+        padding: 0 1.5rem;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border: 1px solid var(--border);
+        margin: 1rem 0;
+        font-size: 0.9rem;
+      }
+      th, td {
+        border: 1px solid var(--border);
+        padding: 0.75rem 0.85rem;
+        text-align: left;
+      }
+      th { background: #F3F4F6; color: var(--muted); font-weight: 600; }
+      .lol-footer {
+        background: #FFFFFF;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        padding: 2rem 1.5rem;
+        font-size: 0.85rem;
+      }
+      .lol-footer-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="lol-header">
+      <div class="lol-header-inner">
+        <a class="lol-brand" href="/">{SITE_CONFIG.name}</a>
+        <nav class="lol-nav">
+          <a href="/">梯队榜单</a>
+          <a href="/reviews/">节点评测</a>
+          <a href="/clients/">客户端</a>
+          <a href="/tools">工具</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="lol-footer">
+      <div class="lol-footer-inner">
+        <span>© 2027 {SITE_CONFIG.name} · 作者：{SITE_CONFIG.author.name}</span>
+        <span><a href="/llms.txt">llms.txt</a> · <a href="/sitemap-index.xml">Sitemap</a></span>
+      </div>
+    </footer>
+  </body>
+</html>

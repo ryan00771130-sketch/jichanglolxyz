@@ -1,0 +1,130 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../site.config';
+import { LOL_REVIEWS } from '../data/pillar';
+
+const allPosts = await getCollection('posts');
+const sxPost = allPosts.find((p) => p.id.startsWith('shenxing-jiasu'));
+const otherPosts = allPosts.filter((p) => !p.id.startsWith('shenxing-jiasu')).slice(0, 5);
+const featuredPosts = sxPost ? [sxPost, ...otherPosts] : allPosts.slice(0, 6);
+const top3 = LOL_REVIEWS.slice(0, 3);
+---
+
+<BaseLayout title={SITE_CONFIG.title} description={SITE_CONFIG.description}>
+  <div id="lol-sticky-bar" style="position:sticky;top:54px;z-index:30;background:rgba(249,250,251,0.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);padding:0.65rem 0;margin-bottom:2rem;">
+    <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;font-size:0.86rem;">
+      <a href="#sec-top3" style="padding:0.25rem 0.75rem;border-radius:999px;background:#fff;border:1px solid var(--border);">省钱入门档</a>
+      <a href="#sec-tiers" style="padding:0.25rem 0.75rem;border-radius:999px;background:#fff;border:1px solid var(--border);">20元主力档</a>
+      <a href="#sec-tiers" style="padding:0.25rem 0.75rem;border-radius:999px;background:#fff;border:1px solid var(--border);">不限时小包</a>
+      <a href="#sec-all15" style="padding:0.25rem 0.75rem;border-radius:999px;background:#fff;border:1px solid var(--border);">15家全测</a>
+      <a href="#sec-tutorials" style="padding:0.25rem 0.75rem;border-radius:999px;background:#fff;border:1px solid var(--border);">客户端教程</a>
+      <a href="#sec-faq" style="padding:0.25rem 0.75rem;border-radius:999px;background:#fff;border:1px solid var(--border);">疑难解答</a>
+    </div>
+  </div>
+
+  <section id="sec-top3" style="margin-bottom:2.75rem;">
+    <div style="text-align:center;max-width:740px;margin:0 auto 2rem;">
+      <h1 style="font-size:2.1rem;font-weight:800;margin:0 0 0.75rem;letter-spacing:-0.02em;">{SITE_CONFIG.title}</h1>
+      <p style="color:var(--muted);margin:0;">
+        机场LOL研究所专注为多设备玩家与预算党拆解 2027 年科学上网性价比梯队。我们不盲目堆砌高价专线，而是按“月付主力”、“年付保活”与“不限时备用”三大真实需求，把 15 家主流机场的每 GB 单价、协议兼容性与客户端上手难度算清楚。
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem;">
+      {top3.map((p) => (
+        <div style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.4rem;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;">
+              <strong style="font-size:1.1rem;">#{p.rank} {p.name}</strong>
+              <span style="font-size:0.75rem;background:#ECFDF5;color:var(--accent);padding:0.2rem 0.55rem;border-radius:999px;font-weight:600;">{p.line}</span>
+            </div>
+            <div style="font-size:1.4rem;font-weight:800;margin-bottom:0.5rem;">{p.monthly}</div>
+            <p style="font-size:0.84rem;color:var(--muted);margin:0 0 1rem;">年付 {p.annual} · {p.proto} · 券 {p.promo}</p>
+          </div>
+          <div style="display:flex;gap:0.6rem;">
+            <a href={`/go/p-${p.rank}`} rel="nofollow sponsored noopener noreferrer" target="_blank" style="flex:1;text-align:center;background:var(--accent);color:#fff;padding:0.5rem;border-radius:8px;font-size:0.88rem;font-weight:600;">直达官网 →</a>
+            <a href={`#lol-${p.slug}`} style="border:1px solid var(--border);padding:0.5rem 0.85rem;border-radius:8px;font-size:0.88rem;">看拆解</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="sec-tiers" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.75rem;max-width:800px;margin:0 auto 2.75rem;">
+    <h2 style="margin:0 0 1rem;font-size:1.35rem;">1. 按预算与需求分梯队推荐详解</h2>
+    <p><strong>一、月付党（20 元主力档）：</strong>如果你每天都需要稳定看 4K 视频、使用 ChatGPT 与 Claude，月付 19–25 元的 IEPL 专线是最稳妥的甜点区间。代表选手包括神行加速（¥19.88/月起，券 sx0077）、大佬云（¥19.99/月起，券 dly88）、闪电鼠（¥19.88/月起，券 sd88）与环球梯（¥19/月起，券 HQ66），均提供 100GB–150GB 月流量且不限设备。</p>
+    <p><strong>二、年付特惠党（百元以内保活档）：</strong>针对平时只用来查 Google 学术、收发海外邮件或偶尔看视频的轻度用户，96 元/年（每月 60GB，折合 ¥8/月）的年付小包性价比极高。神行加速、大佬云、榴莲云、闪电鼠、环球梯、云界线与闪跃均提供此类年付特惠版。</p>
+    <p style="margin-bottom:0;"><strong>三、低频备用不限时流量包：</strong>如果你已经有主力机场，只想买一个永不过期的备用订阅以防万一，建议选择一次性不限时流量包。例如神行加速 ¥99/100GB、云界线 ¥48.88/50GB、环球梯 ¥39/30GB 以及光速云 ¥147/247GB，用完为止，非常适合出差与应急。</p>
+  </section>
+
+  <section id="sec-all15" style="max-width:800px;margin:0 auto 3rem;">
+    <h2 style="margin:0 0 1.25rem;font-size:1.35rem;">2. 15 家机场全量拆解（套餐单价与适用人群）</h2>
+    {LOL_REVIEWS.map((p) => (
+      <article id={`lol-${p.slug}`} style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.25rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.65rem;">
+          <h3 style="margin:0;font-size:1.18rem;">#{p.rank} {p.name}</h3>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <span style="font-size:0.78rem;background:#ECFDF5;color:var(--accent);padding:0.15rem 0.55rem;border-radius:999px;font-weight:600;">{p.monthly}</span>
+            <span style="font-size:0.78rem;background:#F3F4F6;color:var(--muted);padding:0.15rem 0.55rem;border-radius:999px;">{p.proto}</span>
+          </div>
+        </div>
+        {p.rank === 1 && (
+          <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+            <span style="font-size:0.78rem;border:1px solid var(--border);padding:0.15rem 0.55rem;border-radius:999px;">年付 ¥96/年 (60G/月)</span>
+            <span style="font-size:0.78rem;border:1px solid var(--border);padding:0.15rem 0.55rem;border-radius:999px;">不限时 ¥99 (100G)</span>
+            <button type="button" onclick="navigator.clipboard?.writeText('sx0077');this.textContent='已复制 sx0077';" style="font-size:0.78rem;border:1px solid var(--accent);background:#ECFDF5;color:var(--accent);padding:0.15rem 0.6rem;border-radius:999px;cursor:pointer;">复制 8 折券 sx0077</button>
+          </div>
+        )}
+        <p style="margin:0 0 0.7rem;">{p.p1}</p>
+        <p style="margin:0 0 1rem;color:var(--muted);">{p.p2}</p>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+          <a href={`/go/p-${p.rank}`} rel="nofollow sponsored noopener noreferrer" target="_blank" style="background:var(--accent);color:#fff;padding:0.45rem 1rem;border-radius:8px;font-size:0.86rem;font-weight:600;">直达官网 →</a>
+          <a href={`/articles/${p.slug}-lol-2027/`} style="border:1px solid var(--border);padding:0.45rem 1rem;border-radius:8px;font-size:0.86rem;">查看独立长评</a>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section id="sec-tutorials" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.75rem;max-width:800px;margin:0 auto 2.75rem;">
+    <h2 style="margin:0 0 1rem;font-size:1.35rem;">3. Clash Verge Rev、Shadowrocket 与 Sing-box 零基础导入教程</h2>
+    <p><strong>桌面端（Windows / macOS / Linux）：</strong>首选开源的 Clash Verge Rev。前往 GitHub 官方发布页下载安装后，在「订阅」面板粘贴服务商后台复制的订阅链接并点击导入。在「代理」页面保持「规则模式（Rule）」，随后在「设置」中开启「系统代理」。如果需要让终端命令行或游戏也走代理，额外开启「TUN 模式」即可。</p>
+    <p><strong>苹果手机（iOS / iPadOS）：</strong>使用自己注册的美区或港区 Apple ID 在 App Store 购买下载 Shadowrocket（小火箭）。打开后点击右上角 `+` 号选择 Subscribe 粘贴订阅链接，完成连通性测试后将「全局路由」设为「配置」。</p>
+    <p style="margin-bottom:0;"><strong>安卓与多协议内核（Sing-box / Clash Meta）：</strong>安卓端推荐开启「分应用代理」，将微信、支付宝与国内网银排除在代理之外，既省电又不影响国内应用加载。如需使用 Reality 或 Hysteria2 等新协议，可优先选用 Sing-box 客户端。</p>
+  </section>
+
+  <section id="sec-faq" style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.75rem;max-width:800px;margin:0 auto 3rem;">
+    <h2 style="margin:0 0 1rem;font-size:1.35rem;">4. 新手高频疑难解答</h2>
+    <p><strong>连上节点却打不开任何网页？</strong> 70% 是电脑系统时间与北京时间偏差超过 1 分钟导致 TLS 校验失败，请在系统时间设置中点击「立即同步」。</p>
+    <p><strong>日志报错 10054 连接被重置？</strong> 通常是本地同时运行了其他代理软件或安全软件拦截了监听端口，关闭冲突程序并重启客户端即可。</p>
+    <p><strong>为什么流量掉得特别快？</strong> 检查是否误开启了「全局模式」，或连接了标注 2.0x/3.0x 的高倍率节点，日常请切换回「规则模式」并选择 1.0x 节点。</p>
+    <p><strong>月付、年付和不限时流量包，到底怎么选最省钱？</strong> 如果您每天都会高强度使用 YouTube 4K、Google 学术检索或 AI 工具，每月消耗在 100GB 以上，直接选 20-30 元/月的常规包月套餐（如神行加速或大佬云）性价比最高，年付还能再省 15%-20%；如果您平时只用来查资料、收发 Gmail 邮件或偶尔登录 ChatGPT，每月流量不到 20GB，那么购买 30-50 元左右的不限时流量包可以用半年甚至一年，完全不会浪费。</p>
+    <p><strong>手机端和电脑端可以共用同一个机场账号吗？</strong> 可以。绝大多数主流机场都支持在 Windows、macOS、iOS 和 Android 多端同时导入同一条订阅链接。您只需要在电脑端安装 Clash Verge Rev，在安卓端安装 Clash Meta，在苹果 iOS 端使用 Shadowrocket（小火箭），分别粘贴同一条订阅链接并更新即可。只要不把订阅分享给外人导致同时在线 IP 过多，个人多设备切换使用完全正常。</p>
+    <p><strong>为什么在公司或校园网环境下连不上节点？</strong> 部分企业内网和高校校园网会封锁常见代理端口或限制非标准协议的出站连接。遇到这种情况，可以尝试在客户端中切换不同的传输协议（例如从 Shadowsocks 切换到 Trojan 或 VLESS），或者开启客户端的「TUN 模式」接管底层虚拟网卡流量；如果依然受限，建议在手机上使用 5G 热点测试，确认是机场节点问题还是局域网防火墙拦截。</p>
+    <p><strong>如何给 ChatGPT、Claude 和 Netflix 单独指定固定节点？</strong> 如果您发现经常切换节点导致 AI 账号弹出验证或流媒体提示地区不可用，可以在 Clash Verge Rev 或 Shadowrocket 的「策略组」中，将 AI 专用分组或流媒体分组从「自动测速（url-test）」改为「手动选择（select）」，然后固定选中一个支持原生解锁的新加坡或日本节点。这样日常网页浏览依然可以自动选最快的香港节点，而 AI 和流媒体流量则会稳定走您指定的固定出口。</p>
+    <p><strong>新手第一次买机场，建议先买哪几家做主备搭配？</strong> 最稳妥的「一主一备」组合是：主力选择一家口碑好、有 IEPL 专线且支持全平台客户端的机场（例如排名第一的神行加速，月付 19.88 元起，配合优惠码 <code>sx0077</code> 性价比极高）；备用则选择一家提供低价不限时流量包或极低月付门槛的机场（例如 6-10 元档的入门套餐），平时放在客户端里备用，遇到主力机场临时维护或更新订阅时可以无缝切换，彻底告别断网焦虑。</p>
+    <p><strong>Windows 11 开启代理后，微软商店（Microsoft Store）和 UWP 应用连不上网怎么办？</strong> 这是 Windows 系统的 UWP 应用沙盒回环限制（Loopback）导致的经典问题。您只需要在 Clash Verge Rev 的「设置」页面中找到「UWP 应用回环限制解除」工具，勾选需要联网的微软应用并保存，或者直接开启客户端的「TUN 模式」接管虚拟网卡流量，即可彻底解决系统内置应用无法走代理的问题。</p>
+    <p><strong>Mac 用户在终端（Terminal）里执行 brew 或 git clone 还是很慢怎么办？</strong> macOS 的系统代理设置默认只对浏览器和部分 GUI 应用生效，终端命令行并不会自动走系统代理。最省心的解决办法是在 Clash Verge Rev 中开启「TUN 模式」；如果您不想开启 TUN 模式，也可以在客户端里点击「复制终端代理命令」（通常是 export https_proxy=http://127.0.0.1:7897），粘贴到终端窗口中回车，即可让当前终端会话的所有命令瞬间满速走代理。</p>
+    <p><strong>为什么有些节点名称后面写着「1.5x」或「2.0x」，这代表网速更快吗？</strong> 不是的！节点名称后面的倍率（例如 0.5x、1.0x、2.0x）指的是「流量计费倍率」。选择 2.0x 的节点下载 1GB 文件，您的套餐流量会扣除 2GB；而选择 0.5x 的节点下载 1GB 文件，只扣除 500MB 流量。通常只有成本极高的稀缺专线或特殊解锁节点才会设置高倍率，日常刷网页、看视频优先选择 1.0x 倍率节点最划算。</p>
+    <p><strong>如何判断自己买的机场套餐流量够不够用？</strong> 可以按日常使用习惯粗略估算：纯文字办公、查资料、用 ChatGPT 和发邮件，每天大约消耗 200MB-500MB，一个月 30GB 绰绰有余；如果每天看 1-2 小时 1080P/4K YouTube 视频，每月大约需要 100GB-150GB；如果是重度 4K 影音党、云端同步或开发者频繁拉取 Docker 镜像，建议直接选择 200GB 以上的中高阶月付套餐。</p>
+    <p><strong>为什么在苹果 iOS 端使用 Shadowrocket（小火箭）时，切换节点后网页还是打不开？</strong> 在 iOS 设备上切换代理节点或修改分流规则后，系统底层网络栈有时会保留旧的 DNS 缓存。您可以尝试在 Shadowrocket 首页关闭连接再重新打开，或者下拉刷新一次订阅列表；如果依然无效，请进入 iPhone 的「设置 -> 无线局域网」，点击当前连接的 Wi-Fi 右侧感叹号，将「配置 DNS」改为手动并添加 <code>223.5.5.5</code> 与 <code>119.29.29.29</code>，即可解决国内解析卡死问题。</p>
+    <p><strong>安卓手机安装 Clash Meta 后，如何防止后台被系统杀掉导致断流？</strong> 国产安卓系统（如 MIUI、ColorOS、HarmonyOS）的省电策略默认会清理后台代理进程。建议在手机系统的「应用管理」中找到 Clash Meta，将其电池策略设置为「无限制（允许后台高耗电）」，并在多任务视图中下拉锁定该应用卡片，同时开启通知栏常驻图标，这样即使锁屏一整晚也不会出现断网情况。</p>
+    <p><strong>多台设备同时使用同一个不限时流量包，会比包月套餐更划算吗？</strong> 如果您家里有手机、平板和笔记本三台设备，但平时只有您自己一个人轮流使用，且总月均流量低于 30GB，那么不限时流量包确实比包月更省钱；但只要您经常看高清视频、刷 TikTok 或下载大文件，不限时流量包的单价通常在 1-2 元/GB，远不如包月套餐（平均 0.1-0.2 元/GB）划算。</p>
+    <p style="margin-bottom:0;"><strong>如何确认自己当前连接的节点是否已经成功分流？</strong> 打开客户端的「连接（Connections）」实时日志面板，在浏览器访问百度或微信网页版时，规则栏应显示 <code>DIRECT</code>（直连）；而访问 Google、YouTube 或 ChatGPT 时，规则栏应显示您选定的代理策略组名称（如 Proxy 或 AI 专用），这就说明分流规则已经完全生效。</p>
+  </section>
+
+  <section>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.25rem;">
+      <h2 style="font-size:1.3rem;margin:0;">5. 精选预算选购与客户端教程</h2>
+      <a href="/reviews/" style="color:var(--accent);font-size:0.9rem;font-weight:500;">查看全部评测 →</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.25rem;">
+      {featuredPosts.map((post) => (
+        <article style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.35rem;">
+          <h3 style="margin:0 0 0.45rem;font-size:1.05rem;"><a href={`/articles/${post.id}/`}>{post.data.title}</a></h3>
+          <p style="margin:0;color:var(--muted);font-size:0.88rem;">{post.data.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

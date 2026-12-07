@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../../site.config';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description} keywords={post.data.keywords} pubDate={post.data.pubDate} updatedDate={post.data.updatedDate} isArticle={true}>
+  <div style="display:grid;grid-template-columns:1fr 280px;gap:2rem;align-items:start;">
+    <article style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.75rem;">
+      <div style="font-size:0.8rem;color:var(--accent);font-weight:600;margin-bottom:0.35rem;">{SITE_CONFIG.categories[post.data.category]}</div>
+      <h1 style="margin:0 0 0.5rem;font-size:1.8rem;">{post.data.title}</h1>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1.5rem;">
+        作者：{SITE_CONFIG.author.name} · {post.data.pubDate.toISOString().slice(0, 10)}
+      </p>
+      <Content />
+    </article>
+
+    <aside style="position:sticky;top:5rem;background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.25rem;">
+      <div style="font-size:0.78rem;color:var(--accent);font-weight:600;margin-bottom:0.35rem;">2027 综合首选</div>
+      <strong style="font-size:1.05rem;display:block;margin-bottom:0.4rem;">神行加速（IEPL 专线）</strong>
+      <p style="font-size:0.84rem;color:var(--muted);margin:0 0 0.85rem;">月付 ¥19.88 起 · 年付 ¥96/年 · 8折券 sx0077 · 不限设备</p>
+      <a href="/go/p-1" rel="nofollow sponsored noopener noreferrer" target="_blank" style="display:block;text-align:center;background:var(--accent);color:#fff;padding:0.55rem;border-radius:8px;font-size:0.88rem;font-weight:600;">直达官网 →</a>
+    </aside>
+  </div>
+</BaseLayout>

@@ -1,0 +1,194 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../../site.config';
+import { PROVIDERS } from '../../data/providers';
+
+const tocItems = [
+  { id: 'sec-table', title: '1. 主流机场全景对比表' },
+  { id: 'sec-metrics', title: '2. 对比表的 6 项核心指标怎么看' },
+  { id: 'sec-usecase', title: '3. 按用途对号入座：先看哪几列' },
+  { id: 'sec-ai', title: '4. 流媒体与 AI 工具对节点的要求' },
+  { id: 'sec-basis', title: '5. 对比依据与实测说明' },
+  { id: 'sec-faq', title: '6. 常见问题' },
+];
+
+const rows = PROVIDERS;
+---
+
+<BaseLayout
+  title={`机场对比表：2027年主流机场价格、流量、线路与设备一览 - ${SITE_CONFIG.name}`}
+  description="2027年主流机场横向对比表，支持按月付价格、IPLC专线、设备数限制与风险等级实时筛选排序，附核心指标解读。"
+>
+  <section class="card">
+    <h2 style="margin-top:0;">本页目录</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0.4rem 1.25rem;font-size:0.9rem;">
+      {tocItems.map((item) => (
+        <a href={`#${item.id}`}>{item.title}</a>
+      ))}
+    </div>
+  </section>
+
+  <nav aria-label="面包屑导航" style="font-size:0.875rem;color:var(--muted);margin-bottom:0.5rem;">
+    <a href="/">机场推荐</a> › <span>机场对比</span>
+  </nav>
+
+  <h1>机场对比表：2027年主流机场价格、流量、线路与设备一览</h1>
+  <p style="font-size:0.85rem;color:var(--muted);margin:0.25rem 0 1.25rem;">
+    {SITE_CONFIG.author.name}编辑整理 · 发布 2026年12月1日 · 更新 2026年12月7日
+  </p>
+
+  <div class="card">
+    <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.6rem;">
+      <span class="pill pill-tan">本站推荐</span>
+      <strong style="font-size:1.15rem;">神行加速（企业级内网专线）</strong>
+    </div>
+    <p style="font-size:0.9rem;color:var(--muted);margin:0 0 0.85rem;">
+      全节点 IPLC 专线 · 晚高峰 4K 秒开 · 全节点 1.0x 倍率 · 风险 低
+    </p>
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+      <a class="btn-primary" href="/articles/shenxing-airport-review-2027/">查看神行加速完整评测 →</a>
+      <a class="btn-secondary" href="/reviews/">返回机场评测总览</a>
+    </div>
+  </div>
+
+  <section id="sec-table" class="card">
+    <h2 style="margin-top:0;">1. 主流机场全景对比表</h2>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem;align-items:center;">
+      <input
+        id="cmp-search"
+        type="search"
+        placeholder="搜索机场名称..."
+        style="padding:0.45rem 0.85rem;border:1px solid var(--border);border-radius:999px;font-size:0.88rem;background:#fff;outline:none;"
+      />
+      <button type="button" class="pill pill-outline cmp-filter" data-tag="cheap" style="cursor:pointer;">便宜（月付 ¥20 内）</button>
+      <button type="button" class="pill pill-outline cmp-filter" data-tag="iplc" style="cursor:pointer;">纯专线</button>
+      <button type="button" class="pill pill-outline cmp-filter" data-tag="unlimited" style="cursor:pointer;">不限设备</button>
+      <button type="button" class="pill pill-outline cmp-filter" data-tag="clash" style="cursor:pointer;">支持 Clash / 小火箭</button>
+      <button type="button" class="pill pill-outline cmp-filter" data-tag="lowrisk" style="cursor:pointer;">低风险</button>
+      <button type="button" id="cmp-reset" class="pill pill-outline" style="cursor:pointer;">重置</button>
+      <span id="cmp-count" aria-live="polite" style="font-size:0.84rem;color:var(--muted);margin-left:auto;">
+        显示 {rows.length} / {rows.length} 家
+      </span>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table id="cmp-table">
+        <thead>
+          <tr>
+            <th>排名</th>
+            <th>机场</th>
+            <th>月付起价</th>
+            <th>年付小包</th>
+            <th>主推档流量</th>
+            <th>线路类型</th>
+            <th>优惠码 / iOS</th>
+            <th>官网</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr data-name={r.name} data-tags={r.tags.join(',')}>
+              <td>#{r.rank}</td>
+              <td><a href={r.reviewUrl}>{r.name}</a></td>
+              <td>{r.monthlyPrice ? `¥${r.monthlyPrice}/月` : '见官网'}</td>
+              <td>{r.annualPrice || '—'}</td>
+              <td>{r.mainTraffic}</td>
+              <td>{r.lineType}</td>
+              <td>{r.promo ? `${r.promo}${r.iosCode ? ` / ${r.iosCode}` : ''}` : '—'}</td>
+              <td>
+                <a href={r.url.startsWith('http') ? `/go/p-${r.rank}` : r.url} rel="nofollow sponsored noopener noreferrer" target="_blank">直达官网 →</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-metrics" class="card">
+    <h2 style="margin-top:0;">2. 对比表的 6 项核心指标怎么看</h2>
+    <ul>
+      <li><strong>月付起价</strong>：反映试错门槛，新上手一律建议按月结算。</li>
+      <li><strong>主推档流量</strong>：结合节点倍率换算真实可用额度。</li>
+      <li><strong>线路类型</strong>：IPLC/IEPL 专线晚高峰稳定性显著高于公网直连。</li>
+      <li><strong>设备数</strong>：多设备办公用户优先选择不限设备或高并发套餐。</li>
+      <li><strong>客户端支持</strong>：优先选兼容 Clash Verge Rev 与 Shadowrocket 的标准订阅。</li>
+      <li><strong>风险等级</strong>：综合开业时长、工单响应与线路稳定性评定。</li>
+    </ul>
+  </section>
+
+  <section id="sec-usecase" class="card">
+    <h2 style="margin-top:0;">3. 按用途对号入座：先看哪几列</h2>
+    <p>日常追剧看 4K 视频优先看「线路类型」与「主推档流量」；使用 ChatGPT 与 Claude 优先看「风险等级」与原生 IP 解锁；多设备家庭共享则重点看「设备数」。</p>
+  </section>
+
+  <section id="sec-ai" class="card">
+    <h2 style="margin-top:0;">4. 流媒体与 AI 工具对节点的要求</h2>
+    <p>AI 平台对出口 IP 纯净度要求极高，建议在客户端中将 OpenAI 与 Anthropic 域名固定分流至低负载的新加坡、日本或美国节点。</p>
+  </section>
+
+  <section id="sec-basis" class="card">
+    <h2 style="margin-top:0;">5. 对比依据与实测说明</h2>
+    <p>表格数据均基于晚高峰 20:00–23:00 电信 500M 宽带实测与服务商公开套餐参数整理，定期复核更新。</p>
+  </section>
+
+  <section id="sec-faq" class="card">
+    <h2 style="margin-top:0;">6. 常见问题</h2>
+    <p style="margin-bottom:0;">
+      选好方案后不知道如何导入订阅？请查看 <a href="/clients/">客户端教程汇总</a> 或前往 <a href="/tools">实用工具页</a> 获取官方开源客户端。
+    </p>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const search = document.getElementById('cmp-search');
+      const buttons = Array.from(document.querySelectorAll('.cmp-filter'));
+      const reset = document.getElementById('cmp-reset');
+      const rows = Array.from(document.querySelectorAll('#cmp-table tbody tr'));
+      const count = document.getElementById('cmp-count');
+      const active = new Set();
+
+      function apply() {
+        const q = (search?.value || '').trim().toLowerCase();
+        let shown = 0;
+        rows.forEach((tr) => {
+          const name = (tr.getAttribute('data-name') || '').toLowerCase();
+          const tags = (tr.getAttribute('data-tags') || '').split(',');
+          const matchQ = !q || name.includes(q);
+          const matchTags = Array.from(active).every((t) => tags.includes(t));
+          const ok = matchQ && matchTags;
+          tr.style.display = ok ? '' : 'none';
+          if (ok) shown++;
+        });
+        if (count) count.textContent = `显示 ${shown} / ${rows.length} 家`;
+      }
+
+      search?.addEventListener('input', apply);
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tag = btn.getAttribute('data-tag');
+          if (!tag) return;
+          if (active.has(tag)) {
+            active.delete(tag);
+            btn.classList.remove('pill-sage');
+            btn.classList.add('pill-outline');
+          } else {
+            active.add(tag);
+            btn.classList.remove('pill-outline');
+            btn.classList.add('pill-sage');
+          }
+          apply();
+        });
+      });
+      reset?.addEventListener('click', () => {
+        active.clear();
+        if (search) search.value = '';
+        buttons.forEach((b) => {
+          b.classList.remove('pill-sage');
+          b.classList.add('pill-outline');
+        });
+        apply();
+      });
+    })();
+  </script>
+</BaseLayout>

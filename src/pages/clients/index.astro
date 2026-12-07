@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_CONFIG } from '../../site.config';
+
+const clients = [
+  { name: 'Clash Verge Rev', slug: 'clash-verge-rev-jichanglol-2027', os: 'Windows / macOS / Linux', cost: '免费开源', dl: 'https://github.com/clash-verge-rev/clash-verge-rev/releases', tip: '一键导入订阅 + 开启规则模式，支持 TUN 模式接管终端流量。' },
+  { name: 'Shadowrocket（小火箭）', slug: 'shadowrocket-jichanglol-2027', os: 'iOS / iPadOS', cost: 'App Store $2.99', dl: 'https://apps.apple.com/us/app/shadowrocket/id932747118', tip: '自备美区/港区 ID 购买，全局路由设为「配置」即可自动分流。' },
+  { name: 'Clash Meta for Android', slug: 'clash-meta-android-jichanglol-2027', os: 'Android / TV', cost: '免费开源', dl: 'https://github.com/MetaCubeX/ClashMetaForAndroid/releases', tip: '导入 URL 后记得在系统设置中关闭省电限制，防止后台断流。' },
+  { name: 'Mihomo Party', slug: 'mihomo-party-jichanglol-2027', os: 'Windows / macOS', cost: '免费开源', dl: 'https://github.com/mihomo-party-org/mihomo-party/releases', tip: '界面现代，内置可视化覆写规则，适合自定义 AI 分流策略组。' },
+  { name: 'v2rayN', slug: 'v2rayn-jichanglol-2027', os: 'Windows / Linux', cost: '免费开源', dl: 'https://github.com/2dust/v2rayN/releases', tip: '支持 Xray 与 sing-box 内核，适合习惯传统节点列表的用户。' },
+  { name: 'Stash / Quantumult X', slug: 'stash-jichanglol-2027', os: 'iOS / macOS', cost: '付费买断', dl: 'https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349', tip: '支持重写与 MitM 脚本，适合有去广告与精细化分流需求的用户。' },
+];
+---
+
+<BaseLayout
+  title={`客户端：2027主流代理客户端独立教程与官方下载 - ${SITE_CONFIG.name}`}
+  description="机场LOL研究所2027年主流客户端选型对比与6篇独立保姆级长文教程，附官方下载外链。"
+>
+  <div style="background:#F9FAFB;min-height:100vh;padding:4.5rem 1.25rem 4rem;">
+    <main style="max-width:1040px;margin:0 auto;">
+      <nav aria-label="面包屑导航" style="font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem;">
+        <a href="/" style="color:var(--muted);">首页</a> › <span>客户端</span>
+      </nav>
+
+      <header style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.75rem;margin-bottom:1.5rem;">
+        <h1 style="font-size:1.85rem;font-weight:800;margin:0 0 0.6rem;">2027 全平台主流客户端教程与下载</h1>
+        <p style="color:var(--muted);margin:0;line-height:1.7;">
+          点击下方任意客户端即可阅读完整保姆级长文教程，或直接前往官方仓库/商店下载正版安装包。
+        </p>
+      </header>
+
+      <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.15rem;">
+        {clients.map((c) => (
+          <article style="background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.35rem;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+                <h2 style="font-size:1.12rem;margin:0;font-weight:700;">{c.name}</h2>
+                <span style="font-size:0.75rem;padding:0.18rem 0.55rem;border-radius:999px;background:#ECFDF5;color:#047857;font-weight:600;">{c.cost}</span>
+              </div>
+              <div style="font-size:0.82rem;color:var(--muted);margin-bottom:0.75rem;">平台：{c.os}</div>
+              <p style="font-size:0.89rem;color:var(--text);line-height:1.68;margin:0 0 1rem;">{c.tip}</p>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-top:0.8rem;border-top:1px solid var(--border);">
+              <a href={`/articles/${c.slug}/`} style="font-size:0.86rem;font-weight:600;color:var(--accent);">保姆级教程 →</a>
+              <a href={c.dl} target="_blank" rel="noopener noreferrer" style="font-size:0.84rem;color:var(--muted);">官方下载 ↗</a>
+            </div>
+          </article>
+        ))}
+      </section>
+    </main>
+  </div>
+</BaseLayout>
